@@ -1,0 +1,54 @@
+* ============================================================================
+* Asama 3 - Test 2: %20 - %100 Yuk Basamagi (1 A <-> 5 A)
+* Vin = 20 V, t_dead = 50 ns
+* t = 0..3.5 ms: 1 A (5 Ohm), t = 3.5..5.0 ms: 5 A (1 Ohm), t = 5.0..6.5 ms: 1 A
+* ============================================================================
+.inc models.lib
+.inc control_blocks.lib
+
+.param Vin_val=20
+.param t_dead_val=50n
+
+V_in in_src 0 {Vin_val}
+R_src in_src vin 10m
+C_in vin 0 100u Rser=20m
+
+M_QH vin gh sw sw BSC093N04LSG
+M_QL sw gl 0 0 BSC059N04LSG
+
+L1 sw l_mid 12u Rser=25m
+V_isense l_mid vo 0
+
+C_o vo 0 100u Rser=15m
+
+* Dinamik yuk: step_ctrl=0 -> 5 Ohm (1 A), step_ctrl=1 -> 1 Ohm (5 A)
+V_step step_ctrl 0 PULSE(0 1 3.5m 2u 2u 1.5m 10m)
+B_load vo 0 I = V(vo) * (0.2 + 0.8 * V(step_ctrl))
+
+B_il_sense il_sense 0 V = I(V_isense)
+
+X_ctrl vo il_sense sw gh gl 0 PI_CTRL_AND_DRV
++ fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5
++ t_dead={t_dead_val} v_noise_pp=10m vdrv=10 dmax=0.85
+
+.options plotwinsize=0 numdgt=7 reltol=1e-3
+.tran 0 6.5m 0 25n
+
+* --- 1 A Kararli Durum (3.0 ms - 3.45 ms) ---
+.meas TRAN Vo_1A AVG V(vo) FROM=3.0m TO=3.45m
+.meas TRAN IL_pk_1A MAX I(V_isense) FROM=3.0m TO=3.45m
+
+* --- Yuk Artisi 1 A -> 5 A (3.5 ms - 4.95 ms) ---
+.meas TRAN Vo_min_droop MIN V(vo) FROM=3.5m TO=4.5m
+.meas TRAN dV_droop PARAM Vo_1A - Vo_min_droop
+.meas TRAN IL_pk_stepup MAX I(V_isense) FROM=3.5m TO=4.5m
+.meas TRAN Vo_5A AVG V(vo) FROM=4.5m TO=4.95m
+.meas TRAN t_cross_rec_up WHEN V(vo)=4.95 RISE=LAST
+
+* --- Yuk Azalisi 5 A -> 1 A (5.0 ms - 6.5 ms) ---
+.meas TRAN Vo_max_over MAX V(vo) FROM=5.0m TO=6.0m
+.meas TRAN dV_over PARAM Vo_max_over - Vo_5A
+.meas TRAN Vo_1A_end AVG V(vo) FROM=6.0m TO=6.5m
+.meas TRAN t_cross_rec_dn WHEN V(vo)=5.05 FALL=LAST
+
+.end

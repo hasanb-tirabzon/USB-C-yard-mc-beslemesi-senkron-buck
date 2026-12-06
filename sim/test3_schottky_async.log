@@ -1,0 +1,34 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test3_schottky_async.cir
+Start Time: Sun Dec  6 23:57:23 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 4.850 seconds.
+
+Files loaded:
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test3_schottky_async.cir
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\models.lib
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib
+
+vo_avg: AVG(V(vo) )=5.00020775511 FROM 0.004 TO 0.0045
+vo_max: MAX(V(vo) )=5.01050899715 FROM 0.004 TO 0.0045
+vo_min: MIN(V(vo) )=4.98395939381 FROM 0.004 TO 0.0045
+vo_pp: Vo_max - Vo_min=0.0265496033449
+il_avg: AVG(I(V_isense) )=5.00025869799 FROM 0.004 TO 0.0045
+il_pk: MAX(I(V_isense) )=5.860765216 FROM 0.004 TO 0.0045
+p_src: AVG(-V(in_src)*I(V_in) )=27.7178815733 FROM 0.004 TO 0.0045
+po: AVG(V(vo)*I(Ro) )=25.0021441692 FROM 0.004 TO 0.0045
+p_drv: AVG(10*max(Ig(M_QH),0) )=0.0465517000727 FROM 0.004 TO 0.0045
+p_qh: AVG(V(vin,sw)*Id(M_QH) )=0.131385627553 FROM 0.004 TO 0.0045
+p_dl: AVG((-V(sw))*I(D_L) )=1.89513389318 FROM 0.004 TO 0.0045
+p_l_dcr: AVG(I(V_isense)*I(V_isense)*0.025 )=0.631112532768 FROM 0.004 TO 0.0045
+p_co_esr: AVG(I(C_o)*I(C_o)*0.015 )=0.00352194785796 FROM 0.004 TO 0.0045
+p_cin_esr: AVG(I(C_in)*I(C_in)*0.020 )=0.0108083065779 FROM 0.004 TO 0.0045
+p_rsrc: AVG(I(R_src)*I(R_src)*0.010 )=0.0430169593874 FROM 0.004 TO 0.0045
+pin_tot: P_src + P_drv=27.7644332734
+eff: 100 * Po / Pin_tot=90.0509796941

@@ -1,0 +1,43 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\sync_buck_main.net
+Start Time: Mon Dec  7 01:08:37 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\sync_buck_main.net(13): No such parameter defined.
+X§X_ctrl VO IL_SENSE SW GH GL 0 PI_CTRL_AND_DRV fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5 t_dead={t_dead_val} v_noise_pp=10m vdrv=10 dmax=0.85 ;§pnba VO_FB)IL_SENSE)SW)GH)GL)GND
+                                                                                                                ^^^^^^^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(25): No such parameter defined.
+V_ilim_ref ilim_v gnd {ilim}
+                       ^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(33): No such parameter defined.
+V_clk clk gnd PULSE(0 1 0 2n 2n 30n {Tsw})
+                                     ^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(34): No such parameter defined.
+V_slope slope gnd PULSE(0 1.4 0 {0.95*Tsw} 5n 5n {Tsw})
+                                      ^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(35): No such parameter defined.
+V_dmax_pulse dmax_sig gnd PULSE(0 1 {Ton_max} 2n 2n 40n {Tsw})
+                                     ^^^^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(45): No such parameter defined.
+A_del_h pwm_raw 0 0 0 0 0 pwm_h_del 0 BUF Td={t_dead} Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+                                              ^^^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(46): No such parameter defined.
+A_del_l pwm_inv 0 0 0 0 0 pwm_l_del 0 BUF Td={t_dead} Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+                                              ^^^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(53): No such parameter defined.
+E_drvH gh_int sw gh_cmd gnd {vdrv}
+                             ^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(58): No such parameter defined.
+E_drvL gl_int gnd gl_cmd gnd {vdrv}
+                              ^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(16): No such parameter defined.
+B_noise vo_noisy vo_fb V = {v_noise_pp} * white(time * 4e6)
+                            ^^^^^^^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(22): No such parameter defined.
+B_ig gnd int_node I = 1u * {ki} * V(err) * if((V(int_node)>={ilim} & V(err)>0) | (V(int_node)<=0 & V(err)<0), 0, 1)
+                                                             ^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(28): No such parameter defined.
+B_iref iref gnd V = limit({kp}*V(err) + V(int_node), 0, {ilim})
+                                                         ^^^^
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib(39): No such parameter defined.
+B_rst rst_sig gnd V = if(((V(il_sense) + V(slope) >= V(iref)) | (V(il_sense) >= {ilim}) | (V(dmax_sig)>0.5)) & (V(clk)<0.5), 1, 0)
+                                                                                 ^^^^

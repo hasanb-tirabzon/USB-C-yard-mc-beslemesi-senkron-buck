@@ -1,0 +1,151 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test1_vin_sweep.cir
+Start Time: Sun Dec  6 23:56:27 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+
+.step vin_val=18 ro_val=1
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step vin_val=20 ro_val=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vin_val=22 ro_val=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vin_val=18 ro_val=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vin_val=20 ro_val=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vin_val=22 ro_val=5
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 42.085 seconds.
+
+Files loaded:
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test1_vin_sweep.cir
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\models.lib
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib
+
+
+Measurement: vo_avg
+  step	AVG(V(vo) )	FROM	TO
+     1	5.00019693532	0.004	0.0045
+     2	5.00020252568	0.004	0.0045
+     3	5.00020244998	0.004	0.0045
+     4	5.0002104434	0.004	0.0045
+     5	5.00021083907	0.004	0.0045
+     6	5.00021701695	0.004	0.0045
+
+Measurement: vo_max
+  step	MAX(V(vo) )	FROM	TO
+     1	5.0097274591	0.004	0.0045
+     2	5.00968946782	0.004	0.0045
+     3	5.00977141998	0.004	0.0045
+     4	5.00957518702	0.004	0.0045
+     5	5.0096387999	0.004	0.0045
+     6	5.00957831452	0.004	0.0045
+
+Measurement: vo_min
+  step	MIN(V(vo) )	FROM	TO
+     1	4.98571728608	0.004	0.0045
+     2	4.98466780056	0.004	0.0045
+     3	4.98394663086	0.004	0.0045
+     4	4.98562029773	0.004	0.0045
+     5	4.98464367808	0.004	0.0045
+     6	4.98393000926	0.004	0.0045
+
+Measurement: vo_pp
+  step	Vo_max - Vo_min
+     1	0.0240101730248
+     2	0.0250216672566
+     3	0.0258247891259
+     4	0.023954889292
+     5	0.0249951218152
+     6	0.025648305259
+
+Measurement: il_avg
+  step	AVG(I(V_isense) )	FROM	TO
+     1	5.00022936468	0.004	0.0045
+     2	5.00022352814	0.004	0.0045
+     3	5.00023597956	0.004	0.0045
+     4	1.0000666518	0.004	0.0045
+     5	1.00009057194	0.004	0.0045
+     6	1.0000623435	0.004	0.0045
+
+Measurement: il_pk
+  step	MAX(I(V_isense) )	FROM	TO
+     1	5.77588554182	0.004	0.0045
+     2	5.80676013078	0.004	0.0045
+     3	5.83215612823	0.004	0.0045
+     4	1.76476532432	0.004	0.0045
+     5	1.79407000102	0.004	0.0045
+     6	1.81706595737	0.004	0.0045
+
+Measurement: il_min
+  step	MIN(I(V_isense) )	FROM	TO
+     1	4.22498493633	0.004	0.0045
+     2	4.19415081988	0.004	0.0045
+     3	4.16946047542	0.004	0.0045
+     4	0.234840564555	0.004	0.0045
+     5	0.206728942873	0.004	0.0045
+     6	0.182475428621	0.004	0.0045
+
+Measurement: il_pp
+  step	IL_pk - IL_min
+     1	1.55090060549
+     2	1.6126093109
+     3	1.66269565282
+     4	1.52992475977
+     5	1.58734105815
+     6	1.63459052875
+
+Measurement: p_src
+  step	AVG(-V(in_src)*I(V_in) )	FROM	TO
+     1	26.0378971046	0.004	0.0045
+     2	26.0441533958	0.004	0.0045
+     3	26.0530204634	0.004	0.0045
+     4	5.09610845262	0.004	0.0045
+     5	5.10288831516	0.004	0.0045
+     6	5.10971938142	0.004	0.0045
+
+Measurement: po
+  step	AVG(V(vo)*I(Ro) )	FROM	TO
+     1	25.0020232912	0.004	0.0045
+     2	25.0020834078	0.004	0.0045
+     3	25.002086183	0.004	0.0045
+     4	5.00043162848	0.004	0.0045
+     5	5.00043322341	0.004	0.0045
+     6	5.00044625148	0.004	0.0045
+
+Measurement: p_drv
+  step	AVG(10*(max(Ig(M_QH),0) + max(Ig(M_QL),0)) )	FROM	TO
+     1	0.122899180616	0.004	0.0045
+     2	0.123507999679	0.004	0.0045
+     3	0.124089634757	0.004	0.0045
+     4	0.121916600908	0.004	0.0045
+     5	0.122569757228	0.004	0.0045
+     6	0.123189460776	0.004	0.0045
+
+Measurement: pin_tot
+  step	P_src + P_drv
+     1	26.1607962852
+     2	26.1676613955
+     3	26.1771100982
+     4	5.21802505352
+     5	5.22545807239
+     6	5.23290884219
+
+Measurement: eff
+  step	100 * Po / Pin_tot
+     1	95.570574453
+     2	95.5457311599
+     3	95.5112542569
+     4	95.8299658816
+     5	95.693681858
+     6	95.5576793382

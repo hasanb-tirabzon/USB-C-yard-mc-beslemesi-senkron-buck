@@ -1,0 +1,105 @@
+* ============================================================================
+* Guc Elektronigi Proje 1 - Sema Disi Kontrol ve Gate Surus Bloklari
+* Icerik: Soft-Start, Olcum Gurultusu, Anti-Windup PI Gerilim Kontrolcusu,
+*         Egim Kompanzasyonlu Akim-Modlu PWM, Akim Sinirlama (7.5 A),
+*         Cakismasiz (Non-Overlapping) Olu Zamanli Gate Surucu
+* ============================================================================
+
+.subckt PI_CTRL_AND_DRV vo_fb il_sense sw gh gl gnd PARAMS:
++ fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5 t_dead=50n
++ v_noise_pp=10m vdrv=10 dmax=0.85
+
+* 1) Yumusak Baslatma (Soft-Start) Referansi: 0 -> vref_nom (1.5 ms)
+V_ss vref_ss gnd PWL(0 0 {t_ss} {vref_nom})
+
+* 2) Olcum Gurultusu (~10 mVpp yuksek frekansli gurultu) + Geri Besleme RC Suzgeci
+B_noise vo_noisy vo_fb V = {v_noise_pp} * white(time * 4e6)
+R_fb vo_noisy vo_filt 1k
+C_fb vo_filt gnd 2.2n
+
+* 3) Anti-Windup PI Gerilim Kontrolcusu -> Akim Referansi (iref)
+B_err err gnd V = V(vref_ss) - V(vo_filt)
+B_ig gnd int_node I = 1u * {ki} * V(err) * if((V(int_node)>={ilim} & V(err)>0) | (V(int_node)<=0 & V(err)<0), 0, 1)
+C_int int_node gnd 1u ic=0
+R_int_bleed int_node gnd 100Meg
+V_ilim_ref ilim_v gnd {ilim}
+D_clamp_hi int_node ilim_v D_CLAMP
+D_clamp_lo gnd int_node D_CLAMP
+B_iref iref gnd V = limit({kp}*V(err) + V(int_node), 0, {ilim})
+
+* 4) 200 kHz Saat, Egim Kompanzasyonu ve Maksimum Gorev Orani Siniri
+.param Tsw = {1/fs}
+.param Ton_max = {dmax/fs}
+V_clk clk gnd PULSE(0 1 0 2n 2n 30n {Tsw})
+V_slope slope gnd PULSE(0 1.4 0 {0.95*Tsw} 5n 5n {Tsw})
+V_dmax_pulse dmax_sig gnd PULSE(0 1 {Ton_max} 2n 2n 40n {Tsw})
+
+* 5) Cevrim-Bazli Akim Sinirlama (ilim) + SR Latch PWM Uretici
+B_set set_sig gnd V = if(V(clk)>0.5 & V(iref)>0.05, 1, 0)
+B_rst rst_sig gnd V = if(((V(il_sense) + V(slope) >= V(iref)) | (V(il_sense) >= {ilim}) | (V(dmax_sig)>0.5)) & (V(clk)<0.5), 1, 0)
+A_sr set_sig rst_sig 0 0 0 pwm_n_sr pwm_raw 0 SRFLOP Vhigh=1 Vlow=0 Ref=0.5 Trise=2n Tfall=2n Tripdt=2n
+
+* 6) Cakismasiz (Non-Overlapping) Olu Zaman Mantigi (Yukselen Kenar Gecikmeli)
+* Her iki cikis da ancak karsi sinyal dustukten t_dead sure sonra yukselebilir
+A_inv pwm_raw 0 0 0 0 pwm_inv 0 0 BUF Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+A_del_h pwm_raw 0 0 0 0 0 pwm_h_del 0 BUF Td={t_dead} Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+A_del_l pwm_inv 0 0 0 0 0 pwm_l_del 0 BUF Td={t_dead} Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+
+A_and_h pwm_raw pwm_h_del 0 0 0 0 gh_cmd 0 AND Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+A_and_l pwm_inv pwm_l_del 0 0 0 0 gl_cmd 0 AND Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+
+* 7) Bootstrap Ust Surucu (SW referansli) ve Alt Surucu (GND referansli)
+* Kontrollu acma (6.8 Ohm) + diyot uzerinden hizli kapatma (1.0 Ohm) -> sifir shoot-through
+E_drvH gh_int sw gh_cmd gnd {vdrv}
+R_gh_on gh_int gh 6.8
+D_gh_off gh gh_d D_GATE
+R_gh_off gh_d gh_int 1.0
+
+E_drvL gl_int gnd gl_cmd gnd {vdrv}
+R_gl_on gl_int gl 4.7
+D_gl_off gl gl_d D_GATE
+R_gl_off gl_d gl_int 1.0
+
+.ends PI_CTRL_AND_DRV
+
+
+* ============================================================================
+* Test 3 Asenkron (Schottky Diyotlu) Versiyon Icin Ayni Kontrol Blogu
+* ============================================================================
+.subckt PI_CTRL_ASYNC vo_fb il_sense sw gh gnd PARAMS:
++ fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5 t_dead=50n
++ v_noise_pp=10m vdrv=10 dmax=0.85
+
+V_ss vref_ss gnd PWL(0 0 {t_ss} {vref_nom})
+B_noise vo_noisy vo_fb V = {v_noise_pp} * white(time * 4e6)
+R_fb vo_noisy vo_filt 1k
+C_fb vo_filt gnd 2.2n
+
+B_err err gnd V = V(vref_ss) - V(vo_filt)
+B_ig gnd int_node I = 1u * {ki} * V(err) * if((V(int_node)>={ilim} & V(err)>0) | (V(int_node)<=0 & V(err)<0), 0, 1)
+C_int int_node gnd 1u ic=0
+R_int_bleed int_node gnd 100Meg
+V_ilim_ref ilim_v gnd {ilim}
+D_clamp_hi int_node ilim_v D_CLAMP
+D_clamp_lo gnd int_node D_CLAMP
+B_iref iref gnd V = limit({kp}*V(err) + V(int_node), 0, {ilim})
+
+.param Tsw = {1/fs}
+.param Ton_max = {dmax/fs}
+V_clk clk gnd PULSE(0 1 0 2n 2n 30n {Tsw})
+V_slope slope gnd PULSE(0 1.4 0 {0.95*Tsw} 5n 5n {Tsw})
+V_dmax_pulse dmax_sig gnd PULSE(0 1 {Ton_max} 2n 2n 40n {Tsw})
+
+B_set set_sig gnd V = if(V(clk)>0.5 & V(iref)>0.05, 1, 0)
+B_rst rst_sig gnd V = if(((V(il_sense) + V(slope) >= V(iref)) | (V(il_sense) >= {ilim}) | (V(dmax_sig)>0.5)) & (V(clk)<0.5), 1, 0)
+A_sr set_sig rst_sig 0 0 0 pwm_n_sr pwm_raw 0 SRFLOP Vhigh=1 Vlow=0 Ref=0.5 Trise=2n Tfall=2n Tripdt=2n
+
+A_del_h pwm_raw 0 0 0 0 0 pwm_h_del 0 BUF Td={t_dead} Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+A_and_h pwm_raw pwm_h_del 0 0 0 0 gh_cmd 0 AND Trise=2n Tfall=2n Vhigh=1 Vlow=0 Ref=0.5 Tripdt=2n
+
+E_drvH gh_int sw gh_cmd gnd {vdrv}
+R_gh_on gh_int gh 6.8
+D_gh_off gh gh_d D_GATE
+R_gh_off gh_d gh_int 1.0
+
+.ends PI_CTRL_ASYNC

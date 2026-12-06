@@ -1,0 +1,46 @@
+* ============================================================================
+* Asama 1: Ideal Acik Cevrim PWM Senkron Buck Dogrulamasi (D = 0.25)
+* Vin = 20 V, Vo_ideal = 5 V, Ro = 1 Ohm (Io = 5 A), fs = 200 kHz
+* L = 12 uH, Co = 100 uF, Cin = 100 uF
+* ============================================================================
+.inc models.lib
+
+.param Vin_nom=20
+.param fs=200k
+.param Tsw={1/fs}
+.param D=0.25
+.param t_dead=20n
+
+* Giris Kaynagi ve Giris Kapasitoru
+V_in in_node 0 {Vin_nom}
+C_in in_node 0 100u
+
+* Ideal Cakismasiz PWM Kontrol Sinyalleri (D = 0.25, fs = 200 kHz)
+V_pwm_h ctrl_h 0 PULSE(0 1 {t_dead} 2n 2n {D*Tsw} {Tsw})
+V_pwm_l ctrl_l 0 PULSE(0 1 {D*Tsw + 2*t_dead} 2n 2n {(1-D)*Tsw - 2*t_dead} {Tsw})
+
+* Ideal Anahtarlar (QH ust, QL alt senkron + olu zaman serbest dolasim diyodu)
+S_H in_node sw ctrl_h 0 SW_IDEAL
+S_L sw 0 ctrl_l 0 SW_IDEAL
+D_fw 0 sw D_IDEAL
+
+* Ideal Guc Katmani (DCR=0, ESR=0)
+L1 sw vo 12u
+Co vo 0 100u
+Ro vo 0 1
+
+.options plotwinsize=0 numdgt=7
+.tran 0 4m 0 20n
+
+* Kararli Durum Olcumleri (3.5 ms - 4.0 ms, 100 anahtarlama periyodu)
+.meas TRAN Vo_avg AVG V(vo) FROM=3.5m TO=4.0m
+.meas TRAN Vo_max MAX V(vo) FROM=3.5m TO=4.0m
+.meas TRAN Vo_min MIN V(vo) FROM=3.5m TO=4.0m
+.meas TRAN Vo_pp PARAM Vo_max - Vo_min
+.meas TRAN IL_avg AVG I(L1) FROM=3.5m TO=4.0m
+.meas TRAN IL_pk MAX I(L1) FROM=3.5m TO=4.0m
+.meas TRAN IL_min MIN I(L1) FROM=3.5m TO=4.0m
+.meas TRAN IL_pp PARAM IL_pk - IL_min
+.meas TRAN Io_avg AVG I(Ro) FROM=3.5m TO=4.0m
+
+.end

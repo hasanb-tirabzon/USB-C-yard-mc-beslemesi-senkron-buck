@@ -1,0 +1,45 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\stage2_closedloop_nom.cir
+Start Time: Sun Dec  6 23:56:20 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 5.897 seconds.
+
+Files loaded:
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\stage2_closedloop_nom.cir
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\models.lib
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib
+
+vo_max_start: MAX(V(vo) )=5.00962604523 FROM 0 TO 0.003
+il_pk_start: MAX(I(V_isense) )=6.04622665663 FROM 0 TO 0.003
+t_rise_90: V(vo)=4.5  AT 0.00137101382964
+t_settle_band: V(vo)=4.9  AT 0.00149106512336
+vo_avg: AVG(V(vo) )=5.00020252568 FROM 0.004 TO 0.0045
+vo_max: MAX(V(vo) )=5.00968946782 FROM 0.004 TO 0.0045
+vo_min: MIN(V(vo) )=4.98466780056 FROM 0.004 TO 0.0045
+vo_pp: Vo_max - Vo_min=0.0250216672566
+il_avg: AVG(I(V_isense) )=5.00022352814 FROM 0.004 TO 0.0045
+il_pk: MAX(I(V_isense) )=5.80676013078 FROM 0.004 TO 0.0045
+il_min: MIN(I(V_isense) )=4.19415081988 FROM 0.004 TO 0.0045
+il_pp: IL_pk - IL_min=1.6126093109
+io_avg: AVG(I(Ro) )=5.00020252568 FROM 0.004 TO 0.0045
+p_src: AVG(-V(in_src)*I(V_in) )=26.0441533958 FROM 0.004 TO 0.0045
+po: AVG(V(vo)*I(Ro) )=25.0020834078 FROM 0.004 TO 0.0045
+p_drv: AVG(10*(max(Ig(M_QH),0) + max(Ig(M_QL),0)) )=0.123507999679 FROM 0.004 TO 0.0045
+p_qh: AVG(V(vin,sw)*Id(M_QH) )=0.187402605902 FROM 0.004 TO 0.0045
+p_ql: AVG(V(sw)*Id(M_QL) )=0.170125901877 FROM 0.004 TO 0.0045
+p_l_dcr: AVG(I(V_isense)*I(V_isense)*0.025 )=0.630346791749 FROM 0.004 TO 0.0045
+p_co_esr: AVG(I(C_o)*I(C_o)*0.015 )=0.00308114199582 FROM 0.004 TO 0.0045
+p_cin_esr: AVG(I(C_in)*I(C_in)*0.020 )=0.0105521924623 FROM 0.004 TO 0.0045
+p_rsrc: AVG(I(R_src)*I(R_src)*0.010 )=0.0400874479277 FROM 0.004 TO 0.0045
+pin_tot: P_src + P_drv=26.1676613955
+eff: 100 * Po / Pin_tot=95.5457311599
+vgs_overlap: MAX(min(V(gh,sw), V(gl)) )=0.984221187762 FROM 0.0044 TO 0.00445
+i_shoot_pk: MAX(if(V(gh,sw)>1.7 & V(gl)>1.7, min(max(Id(M_QH),0), max(Id(M_QL),0)), 0) )=0 FROM 0.0044 TO 0.00445
+vsw_min: MIN(V(sw) )=-0.811415081729 FROM 0.0044 TO 0.00445
+vsw_max: MAX(V(sw) )=19.9297207458 FROM 0.0044 TO 0.00445

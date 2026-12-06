@@ -1,0 +1,22 @@
+# LTspice gecici ve buyuk cikti dosyalari
+*.raw
+*.op.raw
+*.db
+*.net
+
+# Arsivler, derlenen ara dosyalar ve kokteki ekstra/kopya dosyalar
+*.zip
+report/Guc_Elektronigi_Proje1_Rapor.html
+report/simulation_summary.json
+Güç Elektroniği BUCK/
+Güç Elektroniği raporu   BUCK  .pdf
+/control_blocks.lib
+/models.lib
+/PI_Control_Block.asy
+/sync_buck_main.asc
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

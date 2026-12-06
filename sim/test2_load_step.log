@@ -1,0 +1,28 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test2_load_step.cir
+Start Time: Sun Dec  6 23:57:13 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 8.255 seconds.
+
+Files loaded:
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test2_load_step.cir
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\models.lib
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib
+
+vo_1a: AVG(V(vo) )=5.00001252451 FROM 0.003 TO 0.00345
+il_pk_1a: MAX(I(V_isense) )=1.79385950528 FROM 0.003 TO 0.00345
+vo_min_droop: MIN(V(vo) )=4.43863296115 FROM 0.0035 TO 0.0045
+dv_droop: Vo_1A - Vo_min_droop=0.561379563359
+il_pk_stepup: MAX(I(V_isense) )=5.8066485016 FROM 0.0035 TO 0.0045
+vo_5a: AVG(V(vo) )=4.999791181 FROM 0.0045 TO 0.00495
+t_cross_rec_up: V(vo)=4.95  AT 0.00383518552815
+vo_max_over: MAX(V(vo) )=5.61841158567 FROM 0.005 TO 0.006
+dv_over: Vo_max_over - Vo_5A=0.61862040467
+vo_1a_end: AVG(V(vo) )=4.99987531829 FROM 0.006 TO 0.0065
+t_cross_rec_dn: V(vo)=5.05  AT 0.0052873628558

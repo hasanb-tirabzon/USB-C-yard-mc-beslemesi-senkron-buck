@@ -1,0 +1,49 @@
+* ============================================================================
+* Asama 3 - Test 1: Giris Gerilimi ve Yuk Matrisi
+* Vin = 18 V, 20 V, 22 V  x  Io = 5 A (Ro = 1 Ohm) ve 1 A (Ro = 5 Ohm)
+* t_dead = 50 ns, olcum araligi 4.0 - 4.5 ms
+* ============================================================================
+.inc models.lib
+.inc control_blocks.lib
+
+.step param Vin_val list 18 20 22
+.step param Ro_val list 1 5
+.param t_dead_val=50n
+
+V_in in_src 0 {Vin_val}
+R_src in_src vin 10m
+C_in vin 0 100u Rser=20m
+
+M_QH vin gh sw sw BSC093N04LSG
+M_QL sw gl 0 0 BSC059N04LSG
+
+L1 sw l_mid 12u Rser=25m
+V_isense l_mid vo 0
+
+C_o vo 0 100u Rser=15m
+Ro vo 0 {Ro_val}
+
+B_il_sense il_sense 0 V = I(V_isense)
+
+X_ctrl vo il_sense sw gh gl 0 PI_CTRL_AND_DRV
++ fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5
++ t_dead={t_dead_val} v_noise_pp=10m vdrv=10 dmax=0.85
+
+.options plotwinsize=0 numdgt=7 reltol=1e-3
+.tran 0 4.5m 0 10n
+
+.meas TRAN Vo_avg AVG V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_max MAX V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_min MIN V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_pp PARAM Vo_max - Vo_min
+.meas TRAN IL_avg AVG I(V_isense) FROM=4.0m TO=4.5m
+.meas TRAN IL_pk MAX I(V_isense) FROM=4.0m TO=4.5m
+.meas TRAN IL_min MIN I(V_isense) FROM=4.0m TO=4.5m
+.meas TRAN IL_pp PARAM IL_pk - IL_min
+.meas TRAN P_src AVG -V(in_src)*I(V_in) FROM=4.0m TO=4.5m
+.meas TRAN Po AVG V(vo)*I(Ro) FROM=4.0m TO=4.5m
+.meas TRAN P_drv AVG 10*(max(Ig(M_QH),0) + max(Ig(M_QL),0)) FROM=4.0m TO=4.5m
+.meas TRAN Pin_tot PARAM P_src + P_drv
+.meas TRAN Eff PARAM 100 * Po / Pin_tot
+
+.end

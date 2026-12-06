@@ -1,0 +1,50 @@
+* ============================================================================
+* Asama 3 - Test 4: Olu Zaman Taramasi (20 ns, 50 ns, 100 ns, 200 ns)
+* Vin = 20 V, Ro = 1 Ohm (Io = 5 A), fs = 200 kHz
+* ============================================================================
+.inc models.lib
+.inc control_blocks.lib
+
+.step param t_dead_val list 20n 50n 100n 200n
+.param Vin_val=20
+.param Ro_val=1
+
+V_in in_src 0 {Vin_val}
+R_src in_src vin 10m
+C_in vin 0 100u Rser=20m
+
+M_QH vin gh sw sw BSC093N04LSG
+M_QL sw gl 0 0 BSC059N04LSG
+
+L1 sw l_mid 12u Rser=25m
+V_isense l_mid vo 0
+
+C_o vo 0 100u Rser=15m
+Ro vo 0 {Ro_val}
+
+B_il_sense il_sense 0 V = I(V_isense)
+
+X_ctrl vo il_sense sw gh gl 0 PI_CTRL_AND_DRV
++ fs=200k vref_nom=5.0 t_ss=1.5m kp=5.0 ki=50000 ilim=7.5
++ t_dead={t_dead_val} v_noise_pp=10m vdrv=10 dmax=0.85
+
+.options plotwinsize=0 numdgt=7 reltol=1e-3
+.tran 0 4.5m 0 10n
+
+.meas TRAN Vo_avg AVG V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_max MAX V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_min MIN V(vo) FROM=4.0m TO=4.5m
+.meas TRAN Vo_pp PARAM Vo_max - Vo_min
+.meas TRAN P_src AVG -V(in_src)*I(V_in) FROM=4.0m TO=4.5m
+.meas TRAN Po AVG V(vo)*I(Ro) FROM=4.0m TO=4.5m
+.meas TRAN P_drv AVG 10*(max(Ig(M_QH),0) + max(Ig(M_QL),0)) FROM=4.0m TO=4.5m
+.meas TRAN P_QH AVG V(vin,sw)*Id(M_QH) FROM=4.0m TO=4.5m
+.meas TRAN P_QL AVG V(sw)*Id(M_QL) FROM=4.0m TO=4.5m
+.meas TRAN Pin_tot PARAM P_src + P_drv
+.meas TRAN Eff PARAM 100 * Po / Pin_tot
+.meas TRAN Vsw_min MIN V(sw) FROM=4.4m TO=4.5m
+.meas TRAN Vsw_max MAX V(sw) FROM=4.4m TO=4.5m
+.meas TRAN Vgs_overlap MAX min(V(gh,sw), V(gl)) FROM=4.4m TO=4.5m
+.meas TRAN I_shoot_pk MAX if(V(gh,sw)>1.7 & V(gl)>1.7, min(max(Id(M_QH),0), max(Id(M_QL),0)), 0) FROM=4.4m TO=4.5m
+
+.end

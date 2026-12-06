@@ -1,0 +1,133 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test4_deadtime_sweep.cir
+Start Time: Sun Dec  6 23:57:29 2026
+Options:plotwinsize=0 numdgt=7 reltol=1e-3
+
+.step t_dead_val=2e-08
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step t_dead_val=5e-08
+Direct Newton iteration succeeded in finding operating point.
+
+.step t_dead_val=1e-07
+Direct Newton iteration succeeded in finding operating point.
+
+.step t_dead_val=2e-07
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 31.703 seconds.
+
+Files loaded:
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\test4_deadtime_sweep.cir
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\models.lib
+C:\Users\Hasan\Desktop\Güç Elektroniği BUCK\sim\control_blocks.lib
+
+
+Measurement: vo_avg
+  step	AVG(V(vo) )	FROM	TO
+     1	5.00020260209	0.004	0.0045
+     2	5.00020252568	0.004	0.0045
+     3	5.00019691878	0.004	0.0045
+     4	5.00019138188	0.004	0.0045
+
+Measurement: vo_max
+  step	MAX(V(vo) )	FROM	TO
+     1	5.00963194152	0.004	0.0045
+     2	5.00968946782	0.004	0.0045
+     3	5.00967491616	0.004	0.0045
+     4	5.00975910293	0.004	0.0045
+
+Measurement: vo_min
+  step	MIN(V(vo) )	FROM	TO
+     1	4.98464678451	0.004	0.0045
+     2	4.98466780056	0.004	0.0045
+     3	4.98473226801	0.004	0.0045
+     4	4.98470211889	0.004	0.0045
+
+Measurement: vo_pp
+  step	Vo_max - Vo_min
+     1	0.0249851570074
+     2	0.0250216672566
+     3	0.02494264815
+     4	0.0250569840424
+
+Measurement: p_src
+  step	AVG(-V(in_src)*I(V_in) )	FROM	TO
+     1	26.1000217788	0.004	0.0045
+     2	26.0441533958	0.004	0.0045
+     3	26.1210742399	0.004	0.0045
+     4	26.2760481234	0.004	0.0045
+
+Measurement: po
+  step	AVG(V(vo)*I(Ro) )	FROM	TO
+     1	25.0020841643	0.004	0.0045
+     2	25.0020834078	0.004	0.0045
+     3	25.0020273726	0.004	0.0045
+     4	25.0019721577	0.004	0.0045
+
+Measurement: p_drv
+  step	AVG(10*(max(Ig(M_QH),0) + max(Ig(M_QL),0)) )	FROM	TO
+     1	0.122658298885	0.004	0.0045
+     2	0.123507999679	0.004	0.0045
+     3	0.123710115001	0.004	0.0045
+     4	0.123242835151	0.004	0.0045
+
+Measurement: p_qh
+  step	AVG(V(vin,sw)*Id(M_QH) )	FROM	TO
+     1	0.204309743336	0.004	0.0045
+     2	0.187402605902	0.004	0.0045
+     3	0.186589623232	0.004	0.0045
+     4	0.186595470507	0.004	0.0045
+
+Measurement: p_ql
+  step	AVG(V(sw)*Id(M_QL) )	FROM	TO
+     1	0.208336036258	0.004	0.0045
+     2	0.170125901877	0.004	0.0045
+     3	0.247417637438	0.004	0.0045
+     4	0.402215201199	0.004	0.0045
+
+Measurement: pin_tot
+  step	P_src + P_drv
+     1	26.2226800776
+     2	26.1676613955
+     3	26.2447843549
+     4	26.3992909585
+
+Measurement: eff
+  step	100 * Po / Pin_tot
+     1	95.3452663507
+     2	95.5457311599
+     3	95.2647468331
+     4	94.7069835966
+
+Measurement: vsw_min
+  step	MIN(V(sw) )	FROM	TO
+     1	-0.807626305585	0.0044	0.0045
+     2	-0.813224424055	0.0044	0.0045
+     3	-0.813057959791	0.0044	0.0045
+     4	-0.811513967198	0.0044	0.0045
+
+Measurement: vsw_max
+  step	MAX(V(sw) )	FROM	TO
+     1	19.9296673137	0.0044	0.0045
+     2	19.929794951	0.0044	0.0045
+     3	19.9299321083	0.0044	0.0045
+     4	19.9299295363	0.0044	0.0045
+
+Measurement: vgs_overlap
+  step	MAX(min(V(gh,sw), V(gl)) )	FROM	TO
+     1	1.28065933649	0.0044	0.0045
+     2	0.984248890392	0.0044	0.0045
+     3	0.89178947034	0.0044	0.0045
+     4	0.881955834718	0.0044	0.0045
+
+Measurement: i_shoot_pk
+  step	MAX(if(V(gh,sw)>1.7 & V(gl)>1.7, min(max(Id(M_QH),0), max(Id(M_QL),0)), 0) )	FROM	TO
+     1	0	0.0044	0.0045
+     2	0	0.0044	0.0045
+     3	0	0.0044	0.0045
+     4	0	0.0044	0.0045

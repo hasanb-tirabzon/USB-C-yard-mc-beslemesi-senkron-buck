@@ -1,0 +1,29 @@
+* ============================================================================
+* Guc Elektronigi Proje 1 - Bilesen SPICE Modelleri
+* USB-C Yardimci Beslemesi (Senkron Buck: 20 V -> 5 V, 5 A, 25 W, fs=200 kHz)
+* ============================================================================
+
+* Ust Anahtar (QH): Infineon BSC093N04LSG (40 V N-Kanal VDMOS)
+* Typ. Rds(on) ~ 9.3 mOhm @ Vgs=10V, Qg ~ 25 nC, Qgd ~ 3.8 nC, Vth ~ 1.7 V, Qrr ~ 26 nC
+.model BSC093N04LSG VDMOS(Rg=1.3 Vto=1.7 Rd=5.2m Rs=2.8m Rb=4m Kp=90
++ Lambda=0.01 Cgdmax=0.65n Cgdmin=0.05n Cgs=1.5n Cjo=0.65n M=0.45 Vj=0.7
++ Is=1e-12 N=1.08 Tt=3n mfg=Infineon Vds=40 Ron=9.3m Qg=25n)
+
+* Alt / Senkron Anahtar (QL): Infineon BSC059N04LSG (40 V N-Kanal VDMOS)
+* Typ. Rds(on) ~ 5.9 mOhm @ Vgs=10V, Qg ~ 41 nC, Vsd ~ 0.85 V, Vth ~ 1.7 V, Qrr ~ 29 nC
+.model BSC059N04LSG VDMOS(Rg=1.2 Vto=1.7 Rd=3.1m Rs=1.8m Rb=3m Kp=120
++ Lambda=0.01 Cgdmax=1.1n Cgdmin=0.08n Cgs=2.4n Cjo=1.05n M=0.45 Vj=0.7
++ Is=2e-12 N=1.07 Tt=3n mfg=Infineon Vds=40 Ron=5.9m Qg=41n)
+
+* Test 3 Asenkron Alternatif (DL): ON Semi MBR1045 (45 V, 10 A Schottky Diyot)
+* Vf ~ 0.52 V @ 5 A, Cj ~ 350 pF @ 20 V
+.model MBR1045 D(Is=8e-6 N=1.08 Rs=30m Cjo=950p M=0.45 Vj=0.45 Eg=0.69
++ Xti=2 Bv=45 Ibv=1m type=Schottky mfg=ON_Semi Vpk=45 Iave=10)
+
+* Asama 1 Ideal Modeller (LTspice parcali-lineer ideal anahtar ve diyot)
+.model SW_IDEAL SW(Ron=1m Roff=10Meg Vt=0.5 Vh=-0.05)
+.model D_IDEAL D(Ron=1m Roff=10Meg Vfwd=1m)
+
+* Kontrol Blogu Anti-Windup ve Gate Surucu Yardimci Diyotlari
+.model D_CLAMP D(Ron=10m Roff=100Meg Vfwd=1m)
+.model D_GATE D(Is=1e-12 N=1.0 Rs=0.2 Cjo=5p)
